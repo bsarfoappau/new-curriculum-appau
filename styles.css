@@ -364,7 +364,7 @@ main {
 
 /* WhatsApp button */
 .btn-whatsapp {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.55rem;
   padding: 0.7rem 1.4rem;
@@ -376,6 +376,8 @@ main {
   border-radius: var(--radius-md);
   white-space: nowrap;
   flex-shrink: 0;
+  width: fit-content;
+  margin-inline: auto;
   transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
   box-shadow: 0 3px 12px rgba(37, 211, 102, 0.3);
 }
@@ -544,6 +546,19 @@ footer {
   border: 1px solid #ccc;
   border-radius: 4px;
   background-color: #fff;
+  color: #102a43;
+  font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
+}
+
+/* Keep every year and subject option clearly readable in the dropdown list. */
+.select-wrapper select option {
+  color: #102a43;
+  background-color: #fff;
+  font-weight: 500;
+}
+
+.select-wrapper select option:disabled {
+  color: #52606d;
 }
