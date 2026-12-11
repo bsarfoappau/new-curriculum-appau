@@ -262,6 +262,7 @@ main {
 .btn-go {
   grid-column: 1 / -1;
   margin-top: 0.6rem;
+  margin-inline: auto;
   padding: 0.85rem 2.5rem;
   background: var(--clr-accent);
   color: #0d1b2a;
@@ -274,7 +275,11 @@ main {
   letter-spacing: 0.04em;
   transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
   box-shadow: 0 4px 14px rgba(246, 160, 30, 0.3);
-  justify-self: start;
+  justify-self: center;
+  display: block;
+  min-width: 180px;
+  position: relative;
+  z-index: 1;
 }
 
 .btn-go:hover {
@@ -295,10 +300,35 @@ main {
   min-height: 1.2em;
 }
 
+/* High-contrast link for the embedded curriculum microsite. */
+.microsite-link {
+  color: var(--clr-accent2);
+  font-weight: 700;
+}
+
+.microsite-link:hover,
+.microsite-link:focus-visible {
+  color: var(--clr-accent);
+}
+
 /* ---------- Advert Banner (Home) ---------- */
+.advert-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--clr-surface);
+  border: 1px solid rgba(246, 160, 30, 0.15);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+}
+
 .advert-text-wrap {
   overflow: hidden;
   flex: 1;
+  min-width: 0;
 }
 
 .advert-marquee {
@@ -512,12 +542,16 @@ footer {
 
   .btn-go {
     width: 100%;
+    max-width: 320px;
     text-align: center;
-    justify-self: stretch;
+    justify-self: center;
+    margin-inline: auto;
   }
 
   .advert-banner {
+    display: flex;
     flex-direction: column;
+    align-items: stretch;
     padding: 1.4rem 1.2rem;
   }
 
@@ -526,8 +560,14 @@ footer {
   }
 
   .btn-whatsapp {
+    display: flex;
     width: 100%;
+    min-height: 48px;
     justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
   }
 }
 
